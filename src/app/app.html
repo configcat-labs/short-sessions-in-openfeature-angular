@@ -1,0 +1,7 @@
+<div
+  *booleanFeatureFlag="'isAwesomeFeatureEnabled'; default: false; else: booleanFeatureElse">
+  <code>isAwesomeFeatureEnabled</code> is enabled.
+</div>
+<ng-template #booleanFeatureElse>
+  <code>isAwesomeFeatureEnabled</code> is disabled.
+</ng-template>
