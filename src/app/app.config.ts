@@ -15,10 +15,10 @@ async function initializeAsync() {
     // or if it's not, waits for the first config data fetch from the ConfigCat CDN.
     await configCatProvider.initialize();
 
-    // **This is the key step**: Switching the underlying client to offline mode stops further polling.
+    // **This is the key step**: Disposing of the underlying client stops further polling.
     // However, the client will still be able to evaluate feature flags using the config data acquired
     // during initialization.
-    configCatProvider.configCatClient!.setOffline();
+    configCatProvider.configCatClient!.dispose();
   } catch (err) {
     console.log(err);
   } finally {
